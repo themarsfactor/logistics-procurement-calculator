@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 217 100% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 217 100% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 100% 15%;
+
+    --primary: 217 100% 15%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 217 100% 15%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 217 50% 40%;
+
+    --accent: 24 100% 59%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 30% 85%;
+    --input: 217 30% 85%;
+    --ring: 24 100% 59%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --calculator-bg: 217 100% 15%;
+    --calculator-surface: 217 80% 20%;
+    --calculator-highlight: 24 100% 59%;
+    --calculator-text: 210 40% 98%;
+    --calculator-muted: 217 30% 65%;
+    --result-gradient: linear-gradient(135deg, hsl(24 100% 59%) 0%, hsl(24 100% 49%) 100%);
+    --card-shadow: 0 4px 6px -1px hsl(217 100% 15% / 0.1), 0 2px 4px -2px hsl(217 100% 15% / 0.1);
+    --card-shadow-lg: 0 10px 15px -3px hsl(217 100% 15% / 0.1), 0 4px 6px -4px hsl(217 100% 15% / 0.1);
+  }
+
+  .dark {
+    --background: 217 100% 15%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 80% 20%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 80% 20%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 24 100% 59%;
+    --primary-foreground: 217 100% 15%;
+
+    --secondary: 217 60% 25%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 60% 25%;
+    --muted-foreground: 217 30% 65%;
+
+    --accent: 24 100% 59%;
+    --accent-foreground: 217 100% 15%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 50% 30%;
+    --input: 217 50% 30%;
+    --ring: 24 100% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .calculator-gradient {
+    background: linear-gradient(135deg, hsl(var(--calculator-bg)) 0%, hsl(var(--calculator-surface)) 100%);
+  }
+
+  .result-gradient {
+    background: var(--result-gradient);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-number {
+    animation: numberPop 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes numberPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+}
